@@ -1,0 +1,68 @@
+version: '3.8'
+
+services:
+  # Frontend (Blue Environment)
+  frontend-blue:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${PORT:-3001}:80"
+    environment:
+      - NODE_ENV=production
+      - VITE_API_URL=${VITE_API_URL:-http://localhost:5001}
+    networks:
+      - blue-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:80/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # Backend (Blue Environment)
+  backend-blue:
+    build:
+      context: ./local-tourism-backend
+      dockerfile: Dockerfile
+    ports:
+      - "5001:5000"
+    environment:
+      - NODE_ENV=production
+      - PORT=5000
+      - MONGODB_URI=${MONGODB_URI:-mongodb://mongo-blue:27017/local_tourism}
+      - JWT_SECRET=${JWT_SECRET}
+    depends_on:
+      - mongo-blue
+    networks:
+      - blue-network
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:5000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+  # MongoDB (Blue Environment)
+  mongo-blue:
+    image: mongo:4.4
+    volumes:
+      - mongo_blue_data:/data/db
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_ROOT_USERNAME:-root}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_ROOT_PASSWORD:-password}
+    networks:
+      - blue-network
+    healthcheck:
+      test: echo 'db.runCommand("ping").ok' | mongo localhost:27017/test --quiet
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+networks:
+  blue-network:
+    driver: bridge
+
+volumes:
+  mongo_blue_data:

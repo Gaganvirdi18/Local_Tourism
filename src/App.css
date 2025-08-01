@@ -1,0 +1,162 @@
+/* Booking Status Styles */
+.booking-status-indicator {
+  animation: fadeIn 0.5s ease-in;
+}
+
+.booking-status .rounded-circle {
+  transition: all 0.3s ease;
+}
+
+.booking-status .rounded-circle:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.4) !important;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Success Notification Animation */
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100%);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.animate__slideInRight {
+  animation: slideInRight 0.5s ease-out;
+}
+
+/* Booking Success Notification Styles */
+.booking-success-notification .alert {
+  border-radius: 15px;
+  border-left: 5px solid #28a745;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.95);
+}
+
+.booking-success-notification .btn {
+  border-radius: 20px;
+  transition: all 0.3s ease;
+}
+
+.booking-success-notification .btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(40, 167, 69, 0.3);
+}
+
+/* Invoice Modal Styles */
+.invoice-header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 2rem;
+  border-radius: 10px 10px 0 0;
+}
+
+.invoice-body {
+  padding: 2rem;
+  border: 1px solid #dee2e6;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+}
+
+/* Book Now Button Enhancement */
+.open-bbok-btn {
+  position: relative;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.open-bbok-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.open-bbok-btn i {
+  transition: transform 0.3s ease;
+}
+
+.open-bbok-btn:hover i {
+  transform: scale(1.1);
+}
+
+/* Print Styles for Invoice */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: white !important;
+  }
+  .invoice-header {
+    background: #667eea !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Review Form Enhancements */
+.alert.animate__animated.animate__fadeIn {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.spinner-border-sm {
+  width: 1rem;
+  height: 1rem;
+}
+
+.review-form-container {
+  transition: all 0.3s ease;
+  border-radius: 10px;
+  padding: 1.5rem;
+}
+
+.review-form-container:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+/* Review Success Message */
+.alert-success {
+  background: linear-gradient(45deg, #d4edda, #c3e6cb);
+  border: 1px solid #c3e6cb;
+  color: #155724;
+}
+
+.alert-success .bi-check-circle-fill {
+  animation: checkBounce 0.6s ease-out;
+}
+
+@keyframes checkBounce {
+  0%, 20%, 60%, 100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-10px);
+  }
+  80% {
+    transform: translateY(-5px);
+  }
+}
