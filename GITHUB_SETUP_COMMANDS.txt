@@ -1,0 +1,22 @@
+# GitHub Repository Setup Commands
+
+# After creating your GitHub repository, run these commands:
+
+# 1. Add the remote repository (replace 'yourusername' with your GitHub username)
+git remote add origin https://github.com/Gaganvirdi18/Local_Tourism.git
+
+# 2. Push your code to GitHub
+git push -u origin main
+
+# 3. Verify the remote connection
+git remote -v
+
+# 4. Create and push the develop branch for staging
+git checkout -b develop
+git push -u origin develop
+
+# 5. Go back to main branch
+git checkout main
+
+# Alternative: If you want to use SSH instead of HTTPS (more secure):
+# git remote add origin git@github.com:Gaganvirdi18/Local_Tourism.git
